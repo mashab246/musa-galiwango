@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Scroll reveal ---------- */
   const revealTargets = document.querySelectorAll(
-    ".section-heading, .section-content, .skills-grid, .project-card, .faq, .contact-section > *"
+    ".section-heading, .section-content, .stack-card, .project-card, .faq, .contact-section > *"
   );
   document.querySelectorAll(".contact-section > *").forEach((el, i) => el.style.setProperty("--d", `${i * 80}ms`));
   revealTargets.forEach((el) => el.setAttribute("data-reveal", ""));
@@ -129,12 +129,17 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    document.querySelectorAll(".skill-card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--px", `${e.clientX - r.left}px`);
-        card.style.setProperty("--py", `${e.clientY - r.top}px`);
-      });
+      /* ---------- Skill chip icons (Simple Icons) ---------- */
+    const ICON_BASE = "https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/";
+    document.querySelectorAll(".chip[data-icon]").forEach((chip) => {
+        const url = `${ICON_BASE}${chip.dataset.icon}.svg`;
+        const probe = new Image();
+        probe.onload = () => {
+        chip.style.setProperty("--icon", `url("${url}")`);
+        chip.classList.add("has-icon");
+        };
+        probe.src = url;
     });
+
   }
 });
